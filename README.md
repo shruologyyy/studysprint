@@ -87,6 +87,7 @@ README.md    this file
 - **Browser localStorage** for saving data.
 - **Claude Code (Anthropic, Claude Opus 5.5 model):** AI coding assistant used to write and test the code.
 - **GitHub and GitHub Pages:** code hosting and the live link.
+- **Explanation video:** screen demo recorded with **Playwright** (Microsoft Edge). The voice-over is an AI voice from **Microsoft Edge text-to-speech** (edge-tts, Hindi "Madhur" voice), and it was edited with **FFmpeg**.
 
 ## Privacy
 
