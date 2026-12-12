@@ -11,12 +11,13 @@ No login, no sign-up, no server. All data stays in the browser (localStorage).
 
 ## Screenshots
 
-_Add 2–3 screenshots here (laptop and phone), for example:_
+**Laptop:** smart alerts, weekly totals, goal progress, weakest subject, chart and history
 
-```
-![Dashboard](screenshots/dashboard.png)
-![Phone view](screenshots/phone.png)
-```
+![StudySprint dashboard on a laptop](screenshots/dashboard.png)
+
+**Phone:** the same app on a small screen
+
+<img src="screenshots/phone.png" alt="StudySprint on a phone" width="320">
 
 ## What you log
 
