@@ -4,7 +4,7 @@ A simple personal study tracker that runs in the browser. Students log their stu
 
 Built for the **IAIB 2026 Screening Round, BUILD: Education** (StudySprint problem statement).
 
-**Live app:** _add your GitHub Pages link here_
+**Live app:** https://shruologyyy.github.io/studysprint/
 **Explanation video:** _add your unlisted YouTube / Google Drive link here_
 
 No login, no sign-up, no server. All data stays in the browser (localStorage).
