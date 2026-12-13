@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="420" viewBox="0 0 420 420" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6">
+  <g opacity=".22">
+    <path d="M40 30l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" stroke="#7c5cff"/>
+    <path d="M110 44c10-12 20 12 30 0s20 12 30 0 20 12 30 0" stroke="#ff5fa2"/>
+    <path d="M300 50c-8-14-30-8-26 10 3 12 26 26 26 26s23-14 26-26c4-18-18-24-26-10z" stroke="#ff5fa2"/>
+    <path d="M372 100l-18 30h16l-10 28 26-36h-16l12-22z" stroke="#f0a800"/>
+    <g transform="rotate(-28 80 150)" stroke="#1d1533">
+      <rect x="40" y="140" width="72" height="18" rx="3"/>
+      <path d="M112 140l18 9-18 9M54 140v18"/>
+    </g>
+    <g stroke="#1faa6b">
+      <path d="M180 128c14-6 28-6 40 2v44c-12-8-26-8-40-2z"/>
+      <path d="M220 130c12-8 26-8 40-2v44c-14-6-28-6-40 2"/>
+    </g>
+    <path d="M318 196c4 14 8 18 22 22-14 4-18 8-22 22-4-14-8-18-22-22 14-4 18-8 22-22z" stroke="#7c5cff"/>
+    <g stroke="#f0a800">
+      <circle cx="60" cy="252" r="22"/>
+      <path d="M51 246h.1M69 246h.1M50 259c6 6 14 6 20 0"/>
+    </g>
+    <path d="M172 262c0-6 10-6 10 0 0 10-18 10-18 0 0-16 26-16 26 0 0 20-34 20-34 0" stroke="#3b9cff"/>
+    <text x="236" y="292" font-family="Segoe Print, Comic Sans MS, cursive" font-size="30" font-weight="700" fill="#ff7a2f" stroke="none" transform="rotate(-8 256 280)">A+</text>
+    <path d="M330 300c20 10 38 28 48 56m0 0l-12-6m12 6l4-13" stroke="#1d1533"/>
+    <path d="M86 356c-14 0-16-20 0-20 2-14 24-14 26 0 14-2 18 20 4 20z" stroke="#3b9cff"/>
+    <g fill="#7c5cff" stroke="none">
+      <circle cx="250" cy="372" r="3"/><circle cx="265" cy="380" r="3"/><circle cx="280" cy="372" r="3"/>
+    </g>
+    <path d="M206 28l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" stroke="#f0a800"/>
+    <circle cx="384" cy="232" r="10" stroke="#1faa6b"/>
+    <g stroke="#ff5fa2">
+      <path d="M156 386v-34l22-6v34"/>
+      <ellipse cx="150" cy="387" rx="7" ry="5"/>
+      <ellipse cx="172" cy="381" rx="7" ry="5"/>
+    </g>
+    <path d="M18 168l10 10M28 168l-10 10" stroke="#ff7a2f"/>
+    <path d="M396 20l10 10M406 20l-10 10" stroke="#3b9cff"/>
+  </g>
+</svg>
