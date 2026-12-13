@@ -7,7 +7,7 @@ The look and language are made for students: a pastel "sticker" design with a ha
 Built for the **IAIB 2026 Screening Round, BUILD: Education** (StudySprint problem statement).
 
 **Live app:** https://shruologyyy.github.io/studysprint/
-**Explanation video:** https://youtu.be/KxvI9uCCntM
+**Explanation video:** https://youtu.be/UIW6SxAU5hk
 
 No login, no sign-up, no server. All data stays in the browser (localStorage).
 
