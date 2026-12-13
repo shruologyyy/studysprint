@@ -2,216 +2,235 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>StudySprint — Smart Study Planner</title>
-<meta name="description" content="Log study sessions, spot weak or neglected subjects, and track a weekly study-hours goal. Works offline in your browser.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StudySprint ⚡ your study bestie</title>
+<meta name="description" content="Log your study sessions, catch the subjects you're ghosting, and hit your weekly study goal. No login, works in your browser.">
+<meta name="theme-color" content="#cdb8ff">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
   <div class="wrap top-in">
-    <div class="brand">
+    <a class="brand" href="#home" data-go="home">
       <span class="logo" aria-hidden="true">⚡</span>
-      <div>
-        <h1>StudySprint</h1>
-        <p class="tag">Smart study planner</p>
-      </div>
-    </div>
+      <span class="brand-txt"><b>StudySprint</b><small>your study bestie</small></span>
+    </a>
     <p class="today" id="today"></p>
   </div>
 </header>
 
+<nav class="tabs" role="tablist" aria-label="Sections">
+  <button type="button" role="tab" id="tab-home" aria-controls="home" data-tab="home"><span aria-hidden="true">🏠</span>Home</button>
+  <button type="button" role="tab" id="tab-log" aria-controls="log" data-tab="log"><span aria-hidden="true">✍️</span>Log</button>
+  <button type="button" role="tab" id="tab-history" aria-controls="history" data-tab="history"><span aria-hidden="true">📚</span>History</button>
+  <button type="button" role="tab" id="tab-tools" aria-controls="tools" data-tab="tools"><span aria-hidden="true">🧰</span>Tools</button>
+</nav>
+
 <main class="wrap">
-  <!-- F6: Smart alerts -->
-  <section class="card alerts-card" aria-labelledby="alerts-h">
-    <h2 id="alerts-h">Smart alerts</h2>
-    <ul id="alerts" class="alerts" aria-live="polite"></ul>
+  <!-- ================= HOME: dashboard (F5) + smart alerts (F6) ================= -->
+  <section id="home" class="panel" role="tabpanel" aria-labelledby="tab-home">
+    <div class="hero">
+      <div class="hero-txt">
+        <p class="hand">hey bestie 👋</p>
+        <h1>ready to <span class="scribble">lock in</span> today?</h1>
+        <p class="hero-sub" id="heroSub"></p>
+        <button type="button" class="btn primary" data-go="log">＋ log a study sesh</button>
+      </div>
+      <div class="stickers" aria-hidden="true">
+        <span class="sticker s1">📚</span><span class="sticker s2">✨</span><span class="sticker s3">🎧</span><span class="sticker s4">☕</span>
+      </div>
+    </div>
+
+    <section class="card" aria-labelledby="alerts-h">
+      <h2 id="alerts-h">vibe check 📢</h2>
+      <ul id="alerts" class="alerts" aria-live="polite"></ul>
+    </section>
+
+    <section class="stats" aria-label="Your week at a glance">
+      <div class="stat c-lilac">
+        <p class="stat-label">this week ⏱️</p>
+        <p class="stat-value" id="statWeek">0 hrs</p>
+        <p class="stat-sub" id="statWeekSub"></p>
+      </div>
+      <div class="stat c-mint">
+        <div class="stat-row">
+          <p class="stat-label">weekly goal 🎯</p>
+          <button type="button" class="mini" id="goalEdit" aria-expanded="false" aria-controls="goalForm">edit ✏️</button>
+        </div>
+        <p class="stat-value" id="statGoal">0%</p>
+        <div class="bar" id="goalBar" role="progressbar" aria-label="Progress towards weekly goal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="goalFill"></span></div>
+        <p class="stat-sub" id="statGoalSub"></p>
+        <form id="goalForm" class="goal-form" novalidate hidden>
+          <label for="fGoal" class="sr-only">Weekly goal in hours</label>
+          <input type="number" id="fGoal" inputmode="decimal" min="0.5" max="168" step="0.5" aria-describedby="eGoal">
+          <span class="unit">hrs/week</span>
+          <button type="submit" class="btn small primary">save</button>
+          <span class="err" id="eGoal"></span>
+        </form>
+      </div>
+      <div class="stat c-peach">
+        <p class="stat-label">weakest subject 😬</p>
+        <p class="stat-value" id="statWeak">—</p>
+        <p class="stat-sub" id="statWeakSub"></p>
+      </div>
+      <div class="stat c-butter">
+        <p class="stat-label">streak 🔥</p>
+        <p class="stat-value" id="statStreak">0 days</p>
+        <p class="stat-sub" id="statStreakSub"></p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="chart-h">
+      <div class="card-head">
+        <h2 id="chart-h">where your time went 📊</h2>
+        <div class="seg" role="group" aria-label="Chart range">
+          <button type="button" data-range="week" aria-pressed="true">last 7 days</button>
+          <button type="button" data-range="all" aria-pressed="false">all time</button>
+        </div>
+      </div>
+      <div class="chart" id="chart"></div>
+      <p class="chart-note" id="chartNote"></p>
+    </section>
   </section>
 
-  <!-- F5: Dashboard totals + progress bar -->
-  <section class="stats" aria-label="Dashboard">
-    <div class="stat">
-      <p class="stat-label">Last 7 days</p>
-      <p class="stat-value" id="statWeek">0 h</p>
-      <p class="stat-sub" id="statWeekSub"></p>
-    </div>
-    <div class="stat">
-      <p class="stat-label">Weekly goal</p>
-      <p class="stat-value" id="statGoal">0%</p>
-      <div class="bar" id="goalBar" role="progressbar" aria-label="Progress towards weekly goal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="goalFill"></span></div>
-      <p class="stat-sub" id="statGoalSub"></p>
-    </div>
-    <div class="stat">
-      <p class="stat-label">Weakest subject</p>
-      <p class="stat-value" id="statWeak">—</p>
-      <p class="stat-sub" id="statWeakSub">Needs a few sessions</p>
-    </div>
-    <div class="stat">
-      <p class="stat-label">Study streak</p>
-      <p class="stat-value" id="statStreak">0 days</p>
-      <p class="stat-sub" id="statStreakSub"></p>
-    </div>
+  <!-- ================= LOG: add / edit form (F1, F3) ================= -->
+  <section id="log" class="panel" role="tabpanel" aria-labelledby="tab-log" hidden>
+    <section class="card form-card" id="formCard" aria-labelledby="form-h">
+      <h2 id="form-h">log a study sesh ✍️</h2>
+      <p class="hint" id="formHint">takes 10 sec. be honest, no one's judging 🤞</p>
+      <form id="entryForm" novalidate>
+        <div class="row2">
+          <div class="field">
+            <label for="fDate">📅 date</label>
+            <input type="date" id="fDate" required aria-describedby="eDate">
+            <span class="err" id="eDate"></span>
+          </div>
+          <div class="field">
+            <label for="fMinutes">⏱️ minutes studied</label>
+            <input type="number" id="fMinutes" inputmode="numeric" min="1" max="1440" step="1" placeholder="e.g. 45" required aria-describedby="eMinutes">
+            <span class="err" id="eMinutes"></span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fSubject">📖 subject</label>
+          <input type="text" id="fSubject" list="subjectList" maxlength="40" placeholder="e.g. Maths" autocomplete="off" required aria-describedby="eSubject">
+          <datalist id="subjectList"></datalist>
+          <span class="err" id="eSubject"></span>
+        </div>
+        <div class="field">
+          <label for="fTopic">🏷️ topic <span class="opt">(optional)</span></label>
+          <input type="text" id="fTopic" maxlength="60" placeholder="e.g. Algebra" autocomplete="off" aria-describedby="eTopic">
+          <span class="err" id="eTopic"></span>
+        </div>
+        <fieldset class="field">
+          <legend>💪 how confident are you?</legend>
+          <div class="chips">
+            <label><input type="radio" name="confidence" value="1"><span><b>1</b>😵</span></label>
+            <label><input type="radio" name="confidence" value="2"><span><b>2</b>😕</span></label>
+            <label><input type="radio" name="confidence" value="3"><span><b>3</b>😐</span></label>
+            <label><input type="radio" name="confidence" value="4"><span><b>4</b>🙂</span></label>
+            <label><input type="radio" name="confidence" value="5"><span><b>5</b>😎</span></label>
+          </div>
+          <p class="scale"><span>1 = totally lost</span><span>5 = could teach it</span></p>
+          <span class="err" id="eConfidence"></span>
+        </fieldset>
+        <div class="actions">
+          <button type="submit" class="btn primary" id="submitBtn">add it ✨</button>
+          <button type="button" class="btn" id="cancelEdit" hidden>cancel</button>
+        </div>
+      </form>
+    </section>
   </section>
 
-  <div class="grid">
-    <div class="col">
-      <!-- F1 + F3: Add / edit form -->
-      <section class="card" id="formCard" aria-labelledby="form-h">
-        <h2 id="form-h">Log a study session</h2>
-        <form id="entryForm" novalidate>
-          <div class="row2">
-            <div class="field">
-              <label for="fDate">Date</label>
-              <input type="date" id="fDate" required aria-describedby="eDate">
-              <span class="err" id="eDate"></span>
-            </div>
-            <div class="field">
-              <label for="fMinutes">Minutes studied</label>
-              <input type="number" id="fMinutes" inputmode="numeric" min="1" max="1440" step="1" placeholder="e.g. 45" required aria-describedby="eMinutes">
-              <span class="err" id="eMinutes"></span>
-            </div>
-          </div>
-          <div class="field">
-            <label for="fSubject">Subject</label>
-            <input type="text" id="fSubject" list="subjectList" maxlength="40" placeholder="e.g. Maths" autocomplete="off" required aria-describedby="eSubject">
-            <datalist id="subjectList"></datalist>
-            <span class="err" id="eSubject"></span>
-          </div>
-          <div class="field">
-            <label for="fTopic">Topic <span class="opt">(optional)</span></label>
-            <input type="text" id="fTopic" maxlength="60" placeholder="e.g. Algebra" autocomplete="off" aria-describedby="eTopic">
-            <span class="err" id="eTopic"></span>
-          </div>
-          <fieldset class="field">
-            <legend>Confidence <span class="opt">(1 = lost, 5 = could teach it)</span></legend>
-            <div class="chips">
-              <label><input type="radio" name="confidence" value="1"><span>1</span></label>
-              <label><input type="radio" name="confidence" value="2"><span>2</span></label>
-              <label><input type="radio" name="confidence" value="3"><span>3</span></label>
-              <label><input type="radio" name="confidence" value="4"><span>4</span></label>
-              <label><input type="radio" name="confidence" value="5"><span>5</span></label>
-            </div>
-            <span class="err" id="eConfidence"></span>
-          </fieldset>
-          <div class="actions">
-            <button type="submit" class="btn primary" id="submitBtn">Add session</button>
-            <button type="button" class="btn" id="cancelEdit" hidden>Cancel edit</button>
-          </div>
-          <p class="msg" id="formMsg" role="status"></p>
-        </form>
-      </section>
+  <!-- ================= HISTORY: saved list (F2), edit/delete (F3), filters (F4) ================= -->
+  <section id="history" class="panel" role="tabpanel" aria-labelledby="tab-history" hidden>
+    <section class="card" aria-labelledby="hist-h">
+      <h2 id="hist-h">your study diary 📚</h2>
+      <div class="filters">
+        <div class="field full">
+          <label for="qSearch">🔍 search</label>
+          <input type="search" id="qSearch" placeholder="subject or topic…" autocomplete="off">
+        </div>
+        <div class="field full">
+          <label for="qSubject">📖 subject</label>
+          <select id="qSubject"><option value="">all subjects</option></select>
+        </div>
+        <div class="field">
+          <label for="qFrom">from</label>
+          <input type="date" id="qFrom">
+        </div>
+        <div class="field">
+          <label for="qTo">to</label>
+          <input type="date" id="qTo">
+        </div>
+      </div>
+      <div class="list-meta">
+        <span id="listCount" aria-live="polite"></span>
+        <button type="button" class="mini" id="clearFilters" hidden>clear filters ✖️</button>
+      </div>
+      <span class="err" id="eFilter"></span>
+      <ul class="history" id="historyList"></ul>
+    </section>
+  </section>
 
-      <!-- F5: Goal -->
-      <section class="card" aria-labelledby="goal-h">
-        <h2 id="goal-h">Weekly study goal</h2>
-        <form id="goalForm" class="inline" novalidate>
-          <div class="field">
-            <label for="fGoal">Hours per week</label>
-            <input type="number" id="fGoal" inputmode="decimal" min="1" max="168" step="0.5" aria-describedby="eGoal">
-          </div>
-          <button type="submit" class="btn primary">Save goal</button>
-        </form>
-        <span class="err" id="eGoal"></span>
-        <p class="msg" id="goalMsg" role="status"></p>
-      </section>
-
-      <!-- Bonus: focus timer -->
-      <section class="card" aria-labelledby="timer-h">
-        <h2 id="timer-h">Focus timer</h2>
+  <!-- ================= TOOLS: bonus features ================= -->
+  <section id="tools" class="panel" role="tabpanel" aria-labelledby="tab-tools" hidden>
+    <div class="tools-grid">
+      <section class="card c-lilac-soft" aria-labelledby="timer-h">
+        <h2 id="timer-h">focus mode 🎧</h2>
+        <p class="hint">phone away. timer on. lock in.</p>
         <div class="seg" role="group" aria-label="Timer length">
           <button type="button" data-min="25" aria-pressed="true">25 min</button>
           <button type="button" data-min="50" aria-pressed="false">50 min</button>
         </div>
-        <p class="timer-display" id="timerDisplay" aria-live="off">25:00</p>
-        <div class="actions">
-          <button type="button" class="btn primary" id="timerStart">Start</button>
-          <button type="button" class="btn" id="timerReset">Reset</button>
-          <button type="button" class="btn" id="timerLog" disabled>Log this time</button>
+        <p class="timer-display" id="timerDisplay">25:00</p>
+        <div class="actions center">
+          <button type="button" class="btn primary" id="timerStart">start ▶</button>
+          <button type="button" class="btn" id="timerReset">reset</button>
+          <button type="button" class="btn" id="timerLog" disabled>log this time</button>
         </div>
-        <p class="msg" id="timerMsg" role="status"></p>
       </section>
 
-      <!-- Bonus: exam countdown -->
-      <section class="card" aria-labelledby="exam-h">
-        <h2 id="exam-h">Exam countdown</h2>
+      <section class="card c-peach-soft" aria-labelledby="exam-h">
+        <h2 id="exam-h">exam countdown ⏳</h2>
         <p class="countdown" id="examShow" hidden></p>
         <form id="examForm" novalidate>
           <div class="row2">
             <div class="field">
-              <label for="fExamName">Exam</label>
+              <label for="fExamName">exam</label>
               <input type="text" id="fExamName" maxlength="40" placeholder="e.g. Science final" autocomplete="off">
             </div>
             <div class="field">
-              <label for="fExamDate">Date</label>
+              <label for="fExamDate">date</label>
               <input type="date" id="fExamDate">
             </div>
           </div>
           <span class="err" id="eExam"></span>
           <div class="actions">
-            <button type="submit" class="btn primary">Save exam</button>
-            <button type="button" class="btn" id="examClear" hidden>Remove</button>
+            <button type="submit" class="btn primary">save exam</button>
+            <button type="button" class="btn" id="examClear" hidden>remove</button>
           </div>
         </form>
       </section>
-    </div>
 
-    <div class="col">
-      <!-- F5: Chart -->
-      <section class="card" aria-labelledby="chart-h">
-        <div class="card-head">
-          <h2 id="chart-h">Study time per subject</h2>
-          <div class="seg" role="group" aria-label="Chart range">
-            <button type="button" data-range="week" aria-pressed="true">Last 7 days</button>
-            <button type="button" data-range="all" aria-pressed="false">All time</button>
-          </div>
-        </div>
-        <div class="chart" id="chart"></div>
-        <p class="chart-note" id="chartNote"></p>
-      </section>
-
-      <!-- F2 + F3 + F4: History, edit/delete, filters -->
-      <section class="card" aria-labelledby="hist-h">
-        <h2 id="hist-h">Study history</h2>
-        <div class="filters">
-          <div class="field full">
-            <label for="qSearch">Search</label>
-            <input type="search" id="qSearch" placeholder="Subject or topic" autocomplete="off">
-          </div>
-          <div class="field full">
-            <label for="qSubject">Subject</label>
-            <select id="qSubject"><option value="">All subjects</option></select>
-          </div>
-          <div class="field">
-            <label for="qFrom">From</label>
-            <input type="date" id="qFrom">
-          </div>
-          <div class="field">
-            <label for="qTo">To</label>
-            <input type="date" id="qTo">
-          </div>
-        </div>
-        <div class="list-meta">
-          <span id="listCount" aria-live="polite"></span>
-          <button type="button" class="btn link" id="clearFilters" hidden>Clear filters</button>
-        </div>
-        <span class="err" id="eFilter"></span>
-        <ul class="history" id="history"></ul>
-      </section>
-
-      <section class="card" aria-labelledby="data-h">
-        <h2 id="data-h">Your data</h2>
-        <p class="note">Everything is saved in this browser only. No account, no server.</p>
+      <section class="card c-mint-soft" aria-labelledby="data-h">
+        <h2 id="data-h">your data 🔒</h2>
+        <p class="hint">everything stays in this browser only. no login, no server, no tracking. fr.</p>
         <div class="actions">
-          <button type="button" class="btn" id="loadSample">Load sample data</button>
-          <button type="button" class="btn danger" id="clearAll">Delete all data</button>
+          <button type="button" class="btn" id="loadSample">try sample data 🧪</button>
+          <button type="button" class="btn danger" id="clearAll">delete everything 🗑️</button>
         </div>
       </section>
     </div>
-  </div>
+  </section>
 </main>
 
-<footer>StudySprint · data stays on your device · sample data is fictional</footer>
+<footer>made with 💜 for students · no login · sample data is fictional</footer>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <script src="app.js"></script>
 </body>
 </html>
